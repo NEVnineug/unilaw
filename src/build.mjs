@@ -85,7 +85,11 @@ render(pricesPath, pricesPage(ctxFor(pricesPath), pages.get(pricesPath)));
 render('/contact/', contactPage(ctxFor('/contact/')));
 
 // 404: served for unknown URLs at any depth, so resolve links from the site root.
-const nf = notFoundPage(ctxFor('/')).replace('<head>', `<head>\n<base href="${BASE}">`);
+// On *.github.io project sites the site lives in /<repo>/, so pick the base at runtime there.
+const baseScript = BASE === '/'
+  ? `<script>(function(){var h=location.hostname,p=location.pathname.split('/')[1];var b=/\\.github\\.io$/.test(h)&&p?'/'+p+'/':'/';document.write('<base href="'+b+'">');})();</script>`
+  : `<base href="${BASE}">`;
+const nf = notFoundPage(ctxFor('/')).replace('<head>', `<head>\n${baseScript}`);
 write(path.join(OUT, '404.html'), nf);
 
 // every original page must have a counterpart
