@@ -372,7 +372,8 @@ function articleBody(ctx, page, { sections, introRest, skip = () => false, alt }
     if (isPriceTitle(s.title)) continue;
     for (const b of s.blocks) if (b.t === 'img' && b.src !== heroSrc && allowed.size < 2) allowed.add(b.src);
   }
-  const visible = sections.filter((s) => !skip(s));
+  // an untitled section that opens with a sub-heading: promote it to the section title (keeps h2 → h3 order)
+  const visible = sections.filter((s) => !skip(s)).map((s) => (!s.title && s.blocks[0] && s.blocks[0].t === 'h' ? { ...s, title: s.blocks[0].text, blocks: s.blocks.slice(1) } : s));
   let n = 0;
   const seenTitles = new Set();
   const secHtml = visible.map((s) => {

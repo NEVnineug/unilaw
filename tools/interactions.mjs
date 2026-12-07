@@ -34,11 +34,12 @@ const ok = (cond, msg) => { console.log((cond ? 'ok   ' : 'FAIL ') + msg); if (!
   const after = await counter.textContent().catch(() => '');
   ok(before !== after, `reviews slider advances (${before?.trim()} → ${after?.trim()})`);
 
-  const more = page.locator('.review__more').first();
+  // hidden slides are inert: go to a slide that has a long review, then expand it
+  const more = page.locator('.review:not([inert]) .review__more');
+  for (let k = 0; k < 9 && !(await more.count()); k++) { await page.locator('[data-slider-next]').first().click(); await page.waitForTimeout(350); }
   if (await more.count()) {
-    await more.scrollIntoViewIfNeeded();
-    await more.click({ force: true });
-    ok(await more.getAttribute('aria-expanded') === 'true', 'long review expands');
+    await more.first().click();
+    ok(await more.first().getAttribute('aria-expanded') === 'true', 'long review expands');
   }
 
   const faq = page.locator('.faq details').first();
