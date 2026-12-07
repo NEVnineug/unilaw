@@ -1,0 +1,21 @@
+{
+  "name": "unilaw-site",
+  "version": "1.0.0",
+  "private": true,
+  "description": "УНІЛАВ — новий вебсайт юридичної компанії (статичний генератор)",
+  "type": "module",
+  "scripts": {
+    "build": "node src/build.mjs",
+    "serve": "node tools/serve.mjs",
+    "dev": "node src/build.mjs && node tools/serve.mjs",
+    "check": "node tools/check.mjs",
+    "test": "node tools/check.mjs --browser && node tools/interactions.mjs && node tools/a11y.mjs"
+  },
+  "devDependencies": {
+    "@fontsource-variable/montserrat": "^5.3.1",
+    "@fontsource/cormorant-garamond": "^5.3.1",
+    "axe-core": "^4.14.1",
+    "esbuild": "^0.28.2",
+    "lucide-static": "^1.88.0"
+  }
+}
