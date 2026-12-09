@@ -698,16 +698,70 @@ export function contactPage(ctx) {
 /* ============================== 404 ============================== */
 export function notFoundPage(ctx) {
   const p = ctx.path;
+  const links = [
+    ...categories.map((c) => [c.path, c.title]),
+    ...directions.map((d) => [d.path, d.title]),
+    [pricesPath, 'Ціни'],
+    ['/about/', 'Про компанію'],
+  ];
   const body = `
-<section class="section notfound">
-  <div class="container split">
-    <div class="notfound__code">404</div>
-    <div>
-      <p class="eyebrow">Сторінку не знайдено</p>
-      <h1 class="h2">Схоже, цієї сторінки не існує</h1>
-      <p class="lead" style="margin-top:1rem">Можливо, її перенесли. Перейдіть до послуг або зв’яжіться з нами — ми підкажемо.</p>
-      <div class="btn-row" style="margin-top:2rem"><a class="btn" href="${rel(p, '/')}">На головну ${ARROW()}</a><a class="btn btn--ghost" href="${rel(p, '/services/')}">Усі послуги</a></div>
-    </div>
+<style>
+.ul404 { position: relative; isolation: isolate; overflow: hidden; text-align: center; padding-block: clamp(2.5rem, 1.5rem + 4vw, 5rem) clamp(3.5rem, 2rem + 5vw, 6.5rem); background: radial-gradient(60% 55% at 50% 30%, var(--paper-2) 0%, var(--paper) 72%); }
+.ul404__in { display: grid; justify-items: center; gap: 1.1rem; }
+.ul404__stage { width: min(560px, 100%); margin-bottom: .25rem; }
+.ul404__stage svg { display: block; width: 100%; height: auto; overflow: visible; }
+.ul404__num { font-family: var(--font); font-weight: 700; font-size: 116px; fill: var(--ink-3); }
+.ul404__beam { transform-box: view-box; transform-origin: 280px 104px; animation: ul404Beam 6s ease-in-out infinite; }
+.ul404__pan--l { animation: ul404PanL 6s ease-in-out infinite; }
+.ul404__pan--r { animation: ul404PanR 6s ease-in-out infinite; }
+.ul404 h1 { max-width: 22ch; }
+.ul404 h1 em { font-family: var(--serif); font-style: italic; font-weight: 500; font-size: 1.12em; color: var(--gold-ink); }
+.ul404 .lead { margin-inline: auto; }
+.ul404__cta { justify-content: center; margin-top: .5rem; }
+.ul404__label { margin-top: 1.75rem; }
+.ul404__links { display: flex; flex-wrap: wrap; justify-content: center; gap: .6rem; max-width: 820px; margin: 0; padding: 0; list-style: none; }
+.ul404__links a { display: inline-flex; align-items: center; gap: .5rem; min-height: 44px; padding: .5rem 1.05rem; border: 1px solid var(--line-2); border-radius: var(--radius-lg); background: var(--paper); color: var(--text); font-size: var(--fs-sm); font-weight: 600; text-decoration: none; transition: border-color .2s, color .2s, box-shadow .2s; }
+.ul404__links a::before { content: ''; width: 6px; height: 6px; background: var(--gold); transform: rotate(45deg); flex: none; }
+.ul404__links a:hover { border-color: var(--gold); color: var(--gold-ink); box-shadow: var(--shadow-1); }
+@keyframes ul404Beam { 0%, 100% { transform: rotate(-4deg); } 50% { transform: rotate(4deg); } }
+@keyframes ul404PanL { 0%, 100% { transform: translateY(12px); } 50% { transform: translateY(-12px); } }
+@keyframes ul404PanR { 0%, 100% { transform: translateY(-12px); } 50% { transform: translateY(12px); } }
+@media (max-width: 560px) { .ul404__cta .btn { flex: 1 1 100%; } }
+@media (prefers-reduced-motion: reduce) { .ul404 * { animation: none !important; transition: none !important; } }
+</style>
+<section class="section ul404" aria-labelledby="ul404-title">
+  <div class="container ul404__in">
+    <div class="ul404__stage"><svg viewBox="0 0 560 340" aria-hidden="true" focusable="false">
+      <defs><linearGradient id="ul404Gold" x1="0" y1="0" x2="1" y2="1"><stop offset="0" stop-color="#d8c08c"/><stop offset=".5" stop-color="#b89a5d"/><stop offset="1" stop-color="#8f7744"/></linearGradient></defs>
+      <ellipse cx="280" cy="322" rx="200" ry="9" fill="#16181c" opacity=".07"/>
+      <path d="M232 304h96l12 14H220z" fill="url(#ul404Gold)"/>
+      <rect x="244" y="294" width="72" height="10" rx="2" fill="#a3874f"/>
+      <rect x="271" y="150" width="18" height="146" fill="url(#ul404Gold)"/>
+      <path d="M275 162v124M280 162v124M285 162v124" stroke="#8f7744" stroke-opacity=".45" stroke-width="1"/>
+      <g class="ul404__pan--l">
+        <path d="M110 104L62 250M110 104L158 250" stroke="#8f7744" stroke-width="1.6"/>
+        <text class="ul404__num" x="110" y="248" text-anchor="middle">4</text>
+        <path d="M56 248h108a54 22 0 0 1-108 0z" fill="url(#ul404Gold)"/>
+        <circle cx="110" cy="104" r="4" fill="#8f7744"/>
+      </g>
+      <g class="ul404__pan--r">
+        <path d="M450 104L402 250M450 104L498 250" stroke="#8f7744" stroke-width="1.6"/>
+        <text class="ul404__num" x="450" y="248" text-anchor="middle">4</text>
+        <path d="M396 248h108a54 22 0 0 1-108 0z" fill="url(#ul404Gold)"/>
+        <circle cx="450" cy="104" r="4" fill="#8f7744"/>
+      </g>
+      <g class="ul404__beam"><rect x="104" y="100" width="352" height="8" rx="4" fill="url(#ul404Gold)"/><path d="M104 104h-6M456 104h6" stroke="#8f7744" stroke-width="4" stroke-linecap="round"/></g>
+      <ellipse cx="280" cy="104" rx="34" ry="47" fill="#fff" stroke="url(#ul404Gold)" stroke-width="15"/>
+      <circle cx="280" cy="104" r="5" fill="#da2128"/>
+      <path d="M280 50v-18" stroke="#b89a5d" stroke-width="4" stroke-linecap="round"/><circle cx="280" cy="26" r="7" fill="url(#ul404Gold)"/>
+      <g fill="#b89a5d" opacity=".55"><circle cx="64" cy="58" r="2"/><circle cx="500" cy="40" r="1.6"/><circle cx="520" cy="150" r="1.3"/><circle cx="40" cy="160" r="1.3"/></g>
+    </svg></div>
+    <p class="eyebrow">Помилка 404</p>
+    <h1 class="h2" id="ul404-title">Ми зважили всі аргументи — <em>такої сторінки немає</em></h1>
+    <p class="lead">Можливо, сторінку перенесли або в посиланні є помилка. Усі послуги на місці: оберіть потрібний напрям або зверніться до нас — підкажемо, з чого почати.</p>
+    <div class="btn-row ul404__cta"><a class="btn" href="${rel(p, '/')}">На головну ${ARROW()}</a><a class="btn btn--ghost" href="${rel(p, '/services/')}">Усі послуги</a><a class="btn btn--ghost" href="${rel(p, '/contact/')}">${icon('phone')} Контакти</a></div>
+    <p class="eyebrow ul404__label">Напрями практики</p>
+    <ul class="ul404__links" aria-label="Напрями практики">${links.map(([href, t]) => `<li><a href="${rel(p, href)}">${esc(t)}</a></li>`).join('')}</ul>
   </div>
 </section>
 ${ctaBand(ctx, { topic: 'Заявка зі сторінки 404' })}`;
